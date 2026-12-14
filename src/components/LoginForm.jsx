@@ -127,7 +127,7 @@ export const LoginForm = () => {
         text-center
       ">
         {isRegister ? (
-          <>Criar sua<br />conta</>
+          <>Criar sua conta</>
         ) : (
           <>Entrar no<br />Lero Chat <span className="font-bold">Messenger</span></>
         )}
