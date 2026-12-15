@@ -1,16 +1,24 @@
-# React + Vite
+# Lero Chat Messenger
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Chat em tempo real no estilo MSN (React, Vite, Tailwind, Socket.IO). A API fica no projeto `lero-chat-api`.
 
-Currently, two official plugins are available:
+## Recursos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Sala geral para visitantes e usuários com conta
+- Contas: ver quem está online, enviar e aceitar pedidos de contato e conversar 1v1
+- Indicador de digitação, som, janela que treme e contador de não lidas
 
-## React Compiler
+## Rodando
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env   # ajuste VITE_API_URL se preciso
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Suba a API antes (veja o README dela).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Publicação
+
+- No build do frontend, defina `VITE_API_URL` com o endereço da API.
+- Na API, defina `CORS_ORIGIN` com o endereço do frontend.
