@@ -79,7 +79,6 @@ export const ChatWindow = () => {
         }
         confirmText="Sim, sair"
         cancelText="Cancelar"
-        isDanger
       />
     </div>
   );
