@@ -47,84 +47,50 @@ export const WindowHeader = ({ minimized, maximized, onMinimize, onMaximize, onC
         Lero Chat Messenger
       </div>
 
-      {/* Controles da janela */}
-      <div className="relative z-10 flex items-start gap-[2px]">
+      {/* Controles da janela: um bloco só, preso ao topo, como no Windows 7 */}
+      <div className="caption-buttons">
         {/* Minimizar */}
         <button
           type="button"
           aria-label={minimized ? "Restaurar" : "Minimizar"}
+          title={minimized ? "Restaurar" : "Minimizar"}
           onClick={onMinimize}
-          className="
-            w-[27px] h-[23px]
-            flex items-center justify-center
-            rounded-b-[4px]
-            border border-[#3288B8]
-            bg-gradient-to-b
-            from-[#E4FAFF]
-            via-[#A9E3F9]
-            to-[#4DA9D5]
-            text-[#174B70]
-            text-xs
-            font-bold
-            shadow-[inset_0_1px_1px_white,0_1px_2px_rgba(0,0,0,0.2)]
-            hover:brightness-110
-            active:brightness-90
-          "
+          className="caption-button"
         >
-          _
+          <svg viewBox="0 0 12 10" aria-hidden="true">
+            <rect x="1.5" y="6" width="9" height="3" />
+          </svg>
         </button>
 
         {/* Maximizar */}
         <button
           type="button"
           aria-label={maximized ? "Restaurar tamanho" : "Maximizar"}
+          title={maximized ? "Restaurar tamanho" : "Maximizar"}
           onClick={onMaximize}
-          className="
-            w-[27px] h-[23px]
-            flex items-center justify-center
-            rounded-b-[4px]
-            border border-[#3288B8]
-            bg-gradient-to-b
-            from-[#E4FAFF]
-            via-[#A9E3F9]
-            to-[#4DA9D5]
-            text-[#174B70]
-            font-bold
-            shadow-[inset_0_1px_1px_white,0_1px_2px_rgba(0,0,0,0.2)]
-            hover:brightness-110
-            active:brightness-90
-          "
+          className="caption-button"
         >
-          {maximized ? "❐" : "□"}
+          <svg viewBox="0 0 12 10" aria-hidden="true">
+            {maximized ? (
+              <path fillRule="evenodd" d="M3.5 .5h8v7h-2v2h-9v-7h3zM5 2.5h4.5V6h.5V2.5zM2.5 5v2.5h5V5z" />
+            ) : (
+              <path fillRule="evenodd" d="M1 .5h10v9H1zM3.5 3.5v3h5v-3z" />
+            )}
+          </svg>
         </button>
 
         {/* Fechar / Logout */}
         <button
           type="button"
           aria-label="Sair da conta"
+          title="Fechar"
           onClick={onClose}
           disabled={!onClose}
-          className="
-            w-[28px] h-[23px]
-            flex items-center justify-center
-            rounded-b-[4px]
-            border border-[#B94D43]
-            bg-gradient-to-b
-            from-[#FFD2C7]
-            via-[#F36B5B]
-            to-[#C82D26]
-            text-white
-            text-sm
-            font-bold
-            shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_1px_2px_rgba(0,0,0,0.2)]
-            hover:brightness-110
-            active:brightness-90
-            cursor-pointer
-            disabled:opacity-50
-            disabled:cursor-default
-          "
+          className="caption-button caption-close"
         >
-          ×
+          <svg viewBox="0 0 12 10" aria-hidden="true">
+            <path d="M1 .5h3L6 2.7 8 .5h3L7.6 5 11 9.5H8L6 7.3 4 9.5H1L4.4 5z" />
+          </svg>
         </button>
       </div>
     </div>
