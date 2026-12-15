@@ -2,49 +2,11 @@ import MSN from "../assets/MSN_messenger_icon.png";
 
 export const WindowHeader = ({ minimized, maximized, onMinimize, onMaximize, onClose }) => {
   return (
-    <div className="
-      relative
-      isolate
-      h-[42px] min-h-[42px]
-      flex items-center justify-between
-      px-2
-      overflow-hidden
-      bg-white/[0.08]
-      backdrop-blur-[16px]
-      backdrop-saturate-[180%]
-      border-b border-white/50
-      shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(255,255,255,0.25),0_1px_5px_rgba(0,0,0,0.12)]
-    ">
-      {/* Brilho lateral */}
-      <div className="
-        absolute inset-0
-        pointer-events-none
-        bg-gradient-to-b
-        from-white/35
-        via-white/10
-        to-transparent
-      " />
-
-      {/* Linha de brilho inferior */}
-      <div className="
-        absolute top-0 inset-x-0
-        h-px
-        bg-white/90
-        pointer-events-none
-      " />
-
+    <div className="aero-titlebar">
       {/* Título */}
-      <div className="
-        relative z-10
-        flex items-center gap-2
-        text-[13px]
-        font-medium
-        tracking-tight
-        text-[#082F49]
-        drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)]
-      ">
-        <img src={MSN} alt="" className="w-7 sm:w-7 md:w-7 h-auto object-contain" />
-        Lero Chat Messenger
+      <div className="aero-title">
+        <img src={MSN} alt="" />
+        <span>Lero Chat Messenger</span>
       </div>
 
       {/* Controles da janela: um bloco só, preso ao topo, como no Windows 7 */}
