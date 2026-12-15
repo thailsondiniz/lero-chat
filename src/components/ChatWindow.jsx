@@ -47,7 +47,7 @@ export const ChatWindow = () => {
     >
       <div
         ref={chatCardRef}
-        className={`relative flex flex-col overflow-hidden rounded-2xl border border-white/20
+        className={`relative flex flex-col overflow-hidden sm:rounded-2xl border border-white/20
           bg-white/15 text-white backdrop-blur-md ${size}`}
       >
         {/* REFLEXO DA MOLDURA */}
