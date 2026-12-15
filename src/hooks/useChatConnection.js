@@ -14,6 +14,9 @@ const playNotification = () => {
   audio.play().catch(() => {});
 };
 
+// se falhar, a conversa só volta a aparecer como não lida no próximo carregamento
+const markRead = (userId) => friendsAPI.markRead(userId).catch(() => {});
+
 export function useChatConnection(session, logout) {
   const socketRef = useRef(null);
   const activeRef = useRef(PUBLIC_ROOM);
@@ -46,7 +49,15 @@ export function useChatConnection(session, logout) {
 
   const loadContacts = useCallback(async () => {
     try {
-      setContacts((await friendsAPI.list()).data);
+      const { data } = await friendsAPI.list();
+      setContacts(data);
+      // o servidor sabe o que chegou com a pessoa desconectada
+      setUnread((prev) => ({
+        ...prev,
+        ...Object.fromEntries(
+          data.friends.map((friend) => [friend.id, friend.id === activeRef.current ? 0 : friend.unread]),
+        ),
+      }));
     } catch (error) {
       setNotice(errorMessage(error, "Não foi possível carregar os contatos."));
     }
@@ -60,6 +71,7 @@ export function useChatConnection(session, logout) {
             ? messagesAPI.getPublic()
             : messagesAPI.getDirect(conversation);
         addMessages(conversation, (await request).data);
+        if (conversation !== PUBLIC_ROOM) markRead(conversation);
       } catch (error) {
         setNotice(errorMessage(error, "Não foi possível carregar as mensagens."));
       }
@@ -91,6 +103,8 @@ export function useChatConnection(session, logout) {
       setShakeCount((count) => count + 1);
       if (conversation !== activeRef.current) {
         setUnread((prev) => ({ ...prev, [conversation]: (prev[conversation] || 0) + 1 }));
+      } else if (conversation !== PUBLIC_ROOM) {
+        markRead(conversation);
       }
     };
 
@@ -130,6 +144,8 @@ export function useChatConnection(session, logout) {
     socket.on("presence", setPresence);
     socket.on("profile", setProfile);
     socket.on("friendsChanged", loadContacts);
+    // conversa lida em outra aba
+    socket.on("dmRead", ({ userId }) => setUnread((prev) => ({ ...prev, [userId]: 0 })));
     socket.on("userTyping", (data) => setUserTyping(data, true));
     socket.on("userStopTyping", (data) => setUserTyping(data, false));
 
