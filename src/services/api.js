@@ -29,4 +29,5 @@ export const friendsAPI = {
   request: (userId) => api.post(`/api/friends/${userId}`),
   accept: (userId) => api.patch(`/api/friends/${userId}/accept`),
   remove: (userId) => api.delete(`/api/friends/${userId}`),
+  markRead: (userId) => api.patch(`/api/dm/${userId}/read`),
 };

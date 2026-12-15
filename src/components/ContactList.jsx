@@ -126,8 +126,13 @@ export const ContactList = ({ open, onClose }) => {
 
   return (
     <aside
-      className={`${open ? "flex" : "hidden"} lg:flex flex-col absolute inset-y-0 left-0 z-20 w-64 lg:static lg:w-60 shrink-0
-        min-h-0 bg-white border-r border-[#8FBBD6] text-[#1F3F5A] shadow-xl lg:shadow-none`}
+      // fechada, fica fora da tela e invisível (fora também da navegação por teclado)
+      className={`${open ? "translate-x-0 visible shadow-xl" : "-translate-x-full invisible"}
+        lg:translate-x-0 lg:visible lg:shadow-none
+        transition-[translate,visibility,box-shadow] duration-300 ease-in-out
+        lg:transition-none
+        flex flex-col absolute inset-y-0 left-0 z-20 w-64 lg:static lg:w-60 shrink-0
+        min-h-0 bg-white border-r border-[#8FBBD6] text-[#1F3F5A]`}
     >
       {/* Cartão de perfil */}
       <div className="flex items-center gap-2 p-2 bg-gradient-to-b from-[#9FD0E8] via-[#D3ECF7] to-[#F2FAFE] border-b border-[#A9D9ED]">

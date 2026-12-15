@@ -26,6 +26,14 @@ export const ChatRoom = () => {
         <ContactList open={showContacts} onClose={() => setShowContacts(false)} />
       )}
 
+      {/* em telas pequenas, tocar no chat recolhe a lista (sem acionar o que está por baixo) */}
+      <div
+        aria-hidden="true"
+        onClick={() => setShowContacts(false)}
+        className={`lg:hidden absolute inset-0 z-[15] bg-black/10 transition-[opacity,visibility] duration-300
+          ${showContacts ? "opacity-100 visible" : "opacity-0 invisible"}`}
+      />
+
       <div className="flex flex-col flex-1 min-w-0 min-h-0">
         <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs text-[#245477] bg-[#EAF7FD] border-b border-[#A9D9ED]">
           <span className="truncate font-bold">

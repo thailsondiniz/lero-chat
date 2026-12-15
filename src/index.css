@@ -119,3 +119,87 @@ body {
 .emoji-picker::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Botões da janela no estilo Windows 7 (Aero) */
+.caption-buttons {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-self: flex-start;
+  border: 1px solid rgba(30, 50, 70, 0.65);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.caption-button {
+  --glow: #4fc3ff;
+  /* vidro: metade de cima clara, metade de baixo mais escura */
+  --glass: linear-gradient(rgba(255,255,255,0.75), rgba(255,255,255,0.35) 48%, rgba(70,110,140,0.25) 50%, rgba(160,205,235,0.4));
+  position: relative;
+  width: 29px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.caption-button + .caption-button {
+  border-left: 1px solid rgba(30, 50, 70, 0.55);
+}
+
+.caption-button:first-child {
+  border-bottom-left-radius: 5px;
+}
+
+.caption-button:last-child {
+  border-bottom-right-radius: 5px;
+}
+
+/* ícone branco com contorno escuro */
+.caption-button svg {
+  width: 12px;
+  height: 10px;
+  overflow: visible;
+  fill: #fff;
+  stroke: #45576b;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.caption-close {
+  --glow: #ff5a36;
+  --glass: linear-gradient(#e9a99d, #d47566 48%, #b23820 50%, #c9603f);
+  width: 47px;
+}
+
+.caption-button:hover:not(:disabled) {
+  --glass: linear-gradient(rgba(255,255,255,0.65), rgba(150,215,255,0.45) 48%, rgba(0,120,200,0.55) 50%, rgba(90,215,255,0.9));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 9px 1px var(--glow);
+  z-index: 1;
+}
+
+.caption-close:hover:not(:disabled) {
+  --glass: linear-gradient(#ffc0b0, #f0705a 48%, #d01f00 50%, #ff7a3c);
+}
+
+.caption-button:active:not(:disabled) {
+  filter: brightness(0.8);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.caption-button:focus-visible {
+  outline: 2px solid #0b4f8a;
+  outline-offset: 1px;
+}
+
+.caption-button:disabled {
+  filter: saturate(0.35);
+  opacity: 0.75;
+  cursor: default;
+}
