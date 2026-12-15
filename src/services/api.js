@@ -1,61 +1,32 @@
 import axios from "axios";
+import { API_URL } from "../config";
+import { loadSession } from "./session";
 
-const API_URL = "http://localhost:3000";
+const api = axios.create({ baseURL: API_URL, timeout: 15000 });
 
-const api = axios.create({
-  baseURL: API_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
+api.interceptors.request.use((config) => {
+  const token = loadSession()?.token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
 });
 
-// Request interceptor to add auth token
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token.replace("Bearer ", "")}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Response interceptor for error handling
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      // Token expired or invalid
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      localStorage.removeItem("name");
-      window.location.reload(); // Or dispatch logout action
-    }
-    return Promise.reject(error);
-  }
-);
+export const errorMessage = (error, fallback) =>
+  error.response?.data?.message || fallback;
 
 export const authAPI = {
-  login: (email, password) =>
-    api.post("/api/auth/login", { email, password }),
-
-  register: (name, email, password) =>
-    api.post("/api/users", { name, email, password }),
+  login: (email, password, status) => api.post("/api/auth/login", { email, password, status }),
+  guest: (name, status) => api.post("/api/auth/guest", { name, status }),
+  register: (name, email, password) => api.post("/api/users", { name, email, password }),
 };
 
 export const messagesAPI = {
-  getAll: () => api.get("/messages"),
-
-  send: (text) => api.post("/messages", { text }),
-
-  // Optional: if you need to fetch specific message
-  getById: (id) => api.get(`/messages/${id}`),
+  getPublic: () => api.get("/messages"),
+  getDirect: (userId) => api.get(`/api/dm/${userId}`),
 };
 
-export const usersAPI = {
-  getOnlineCount: () => api.get("/users/online/count"),
-  getProfile: () => api.get("/users/profile"),
+export const friendsAPI = {
+  list: () => api.get("/api/friends"),
+  request: (userId) => api.post(`/api/friends/${userId}`),
+  accept: (userId) => api.patch(`/api/friends/${userId}/accept`),
+  remove: (userId) => api.delete(`/api/friends/${userId}`),
 };
-
-export default api;

@@ -1,13 +1,25 @@
-import './App.css'
-import {Chat} from './Chat'
-import "@fontsource/ubuntu";
-function App() {
+import { AuthProvider } from "./context/AuthProvider";
+import { ChatProvider } from "./context/ChatProvider";
+import { useAuth } from "./context/auth";
+import { ChatWindow } from "./components/ChatWindow";
 
+function Session() {
+  const { session } = useAuth();
+
+  // a key recria todo o estado do chat (e o socket) a cada login ou logout
   return (
-    <>
-      <Chat />
-    </>
-  )
+    <ChatProvider key={session?.token ?? "anonimo"}>
+      <ChatWindow />
+    </ChatProvider>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <AuthProvider>
+      <Session />
+    </AuthProvider>
+  );
+}
+
+export default App;
