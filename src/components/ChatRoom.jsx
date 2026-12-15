@@ -1,0 +1,67 @@
+import { useState } from "react";
+import { useAuth } from "../context/auth";
+import { useChat } from "../context/chat";
+import { PUBLIC_ROOM } from "../config";
+import { ContactList } from "./ContactList";
+import { MessageList } from "./MessageList";
+import { MessageInput } from "./MessageInput";
+import { StatusSelect } from "./StatusSelect";
+
+export const ChatRoom = () => {
+  const { session } = useAuth();
+  const { active, contacts, unread, onlineCount, connected, notice, profile, updateProfile } = useChat();
+  const [showContacts, setShowContacts] = useState(false);
+  const isGuest = session.user.guest;
+
+  const friend = contacts.friends.find((item) => item.id === active);
+  const pending =
+    contacts.incoming.length +
+    Object.entries(unread)
+      .filter(([conversation]) => conversation !== active)
+      .reduce((total, [, count]) => total + count, 0);
+
+  return (
+    <div className="relative flex flex-1 min-h-0">
+      {!isGuest && (
+        <ContactList open={showContacts} onClose={() => setShowContacts(false)} />
+      )}
+
+      <div className="flex flex-col flex-1 min-w-0 min-h-0">
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs text-[#245477] bg-[#EAF7FD] border-b border-[#A9D9ED]">
+          <span className="truncate font-bold">
+            {active === PUBLIC_ROOM ? "Sala geral" : `Conversa com ${friend?.name}`}
+            <span className="font-normal text-[#527D9B]">
+              {" "}· {connected ? `${onlineCount} online` : "conectando..."}
+            </span>
+          </span>
+
+          {isGuest ? (
+            <span className="flex items-center gap-1 min-w-0 text-[#527D9B]">
+              <span className="truncate">Visitante: {session.user.name}</span>
+              <StatusSelect compact value={profile.status} onChange={(status) => updateProfile({ status })} />
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowContacts(true)}
+              className="lg:hidden shrink-0 underline font-semibold text-[#0870B7] cursor-pointer"
+            >
+              Contatos{pending > 0 && ` (${pending})`}
+            </button>
+          )}
+        </div>
+
+        <MessageList />
+
+        {notice && (
+          <p role="alert" className="px-3 py-1 text-xs text-center bg-[#FEE2E2] text-[#991B1B]">
+            {notice}
+          </p>
+        )}
+
+        {/* a key limpa o texto e o "digitando" ao trocar de conversa */}
+        <MessageInput key={active} conversation={active} />
+      </div>
+    </div>
+  );
+};
