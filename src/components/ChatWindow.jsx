@@ -47,11 +47,8 @@ export const ChatWindow = () => {
     >
       <div
         ref={chatCardRef}
-        className={`relative flex flex-col overflow-hidden sm:rounded-2xl border border-white/20
-          bg-white/15 text-white backdrop-blur-md ${size}`}
+        className={`aero-window ${maximized ? "aero-maximized" : ""} relative flex flex-col overflow-hidden ${size}`}
       >
-        {/* REFLEXO DA MOLDURA */}
-        <div className="absolute inset-0 rounded-[inherit] border border-white/40 pointer-events-none z-30" />
 
         <WindowHeader
           minimized={minimized}
@@ -65,7 +62,7 @@ export const ChatWindow = () => {
         />
 
         {/* escondido (e não desmontado) para não perder o que foi digitado */}
-        <div className={minimized ? "hidden" : "flex flex-col flex-1 min-h-0"}>
+        <div className={minimized ? "hidden" : "aero-client flex flex-col flex-1 min-h-0"}>
           {session ? <ChatRoom /> : <LoginForm />}
         </div>
       </div>
@@ -82,7 +79,6 @@ export const ChatWindow = () => {
         }
         confirmText="Sim, sair"
         cancelText="Cancelar"
-        isDanger
       />
     </div>
   );

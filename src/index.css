@@ -122,6 +122,7 @@ body {
 
 /* Botões da janela no estilo Windows 7 (Aero) */
 .caption-buttons {
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
   display: flex;
@@ -199,7 +200,179 @@ body {
 }
 
 .caption-button:disabled {
-  filter: saturate(0.35);
-  opacity: 0.75;
   cursor: default;
+}
+
+/* Moldura e barra de título no estilo Windows 7.
+   No celular a janela ocupa a tela toda, sem moldura. */
+.aero-window {
+  background: rgba(185, 209, 234, 0.72);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.aero-titlebar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 6px 0 8px;
+  overflow: hidden;
+  /* reflexos diagonais do vidro */
+  background:
+    linear-gradient(115deg, transparent 12%, rgba(255,255,255,0.35) 18%, transparent 26%, transparent 58%, rgba(255,255,255,0.25) 66%, transparent 76%),
+    linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05));
+}
+
+.aero-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  font: 12px "Segoe UI", "Ubuntu", sans-serif;
+  color: #000;
+  white-space: nowrap;
+  text-shadow: 0 0 6px #fff, 0 0 9px #fff, 0 0 12px #fff;
+}
+
+.aero-title img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.aero-client {
+  overflow: hidden;
+  background: #fff;
+}
+
+@media (min-width: 640px) {
+  .aero-window {
+    border: 1px solid rgba(20, 30, 40, 0.75);
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 10px 30px rgba(0,0,0,0.45);
+  }
+
+  .aero-client {
+    margin: 0 7px 7px;
+    border: 1px solid rgba(40, 60, 80, 0.65);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.6);
+  }
+
+  /* maximizada: sem cantos nem bordas laterais, como no Windows */
+  .aero-window.aero-maximized {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .aero-maximized .aero-client {
+    margin: 0;
+    border-width: 1px 0 0;
+  }
+}
+
+/* Caixa de diálogo */
+.aero-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  max-height: 100%;
+  border: 1px solid rgba(20, 30, 40, 0.75);
+  border-radius: 7px;
+  background: rgba(185, 209, 234, 0.85);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 10px 30px rgba(0,0,0,0.45);
+  font: 13px "Segoe UI", "Ubuntu", sans-serif;
+  color: #000;
+}
+
+.aero-dialog-client {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 7px 7px;
+  background: #fff;
+  border: 1px solid rgba(40, 60, 80, 0.65);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.6);
+}
+
+.aero-dialog-footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px;
+  background: #f0f0f0;
+  border-top: 1px solid #dfdfdf;
+}
+
+.aero-input {
+  width: 100%;
+  padding: 3px 7px;
+  background: #fff;
+  border: 1px solid #abadb3;
+  border-top-color: #7e858f;
+  border-radius: 2px;
+  outline: none;
+}
+
+.aero-input:hover,
+.aero-input:focus {
+  border-color: #5794bf #b7d9ed #c7e2f1;
+}
+
+/* Botão clássico do Windows 7 */
+.aero-button {
+  min-width: 75px;
+  padding: 3px 12px;
+  font: 12px "Segoe UI", "Ubuntu", sans-serif;
+  color: #000;
+  background: linear-gradient(#f2f2f2, #ebebeb 49%, #ddd 50%, #cfcfcf);
+  border: 1px solid #707070;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8);
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* botão padrão: contorno azul aceso */
+.aero-button-default,
+.aero-button:focus-visible {
+  border-color: #3c7fb1;
+  box-shadow: inset 0 0 0 1px #48d1f8;
+  outline: none;
+}
+
+.aero-button:hover:not(:disabled) {
+  background: linear-gradient(#eaf6fd, #d9f0fc 49%, #bee6fd 50%, #a7d9f5);
+  border-color: #3c7fb1;
+}
+
+.aero-button:active:not(:disabled) {
+  background: linear-gradient(#e5f4fc, #c4e5f6 49%, #98d1ef 50%, #68b3db);
+  border-color: #2c628b;
+  box-shadow: inset 1px 2px 3px rgba(0,0,0,0.3);
+}
+
+.aero-button:disabled {
+  color: #838383;
+  background: #f4f4f4;
+  border-color: #adb2b5;
+  box-shadow: inset 0 0 0 1px #fcfcfc;
+  cursor: default;
+}
+
+.aero-send {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  min-width: 0;
+  padding: 0;
+  color: #1d5f8a;
 }

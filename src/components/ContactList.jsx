@@ -5,6 +5,8 @@ import { useChat } from "../context/chat";
 import { PUBLIC_ROOM } from "../config";
 import { BuddyIcon } from "./BuddyIcon";
 import { StatusSelect } from "./StatusSelect";
+import { GroupDialog } from "./GroupDialog";
+import { groupKey } from "../utils/conversation";
 import { MAX_DESCRIPTION, STATUS } from "../utils/status";
 
 const Group = ({ title, count, open, onToggle, empty, children }) => (
@@ -86,10 +88,11 @@ const Name = ({ user, description, className = "" }) => (
 
 export const ContactList = ({ open, onClose }) => {
   const { session } = useAuth();
-  const { contacts, onlineUsers, active, selectConversation, unread, changeContact, profile, updateProfile } =
+  const { contacts, groups, onlineUsers, active, selectConversation, unread, changeContact, profile, updateProfile } =
     useChat();
   const [search, setSearch] = useState("");
   const [closed, setClosed] = useState({});
+  const [creating, setCreating] = useState(false);
 
   const onlineById = new Map(onlineUsers.map((user) => [user.id, user]));
   const onlineIds = new Set(onlineById.keys());
@@ -244,6 +247,29 @@ export const ContactList = ({ open, onClose }) => {
           ))}
         </Group>
 
+        <Group title="Grupos" count={groups.length} empty="" {...groupProps("groups")}>
+          {[
+            ...groups.filter(matches).map((group) => {
+              const key = groupKey(group.id);
+              return (
+                <Row key={key} selected={active === key} unread={unread[key]}>
+                  <button type="button" onClick={() => select(key)} className={nameButton}>
+                    <span className="flex shrink-0 -space-x-2">
+                      <BuddyIcon decorative />
+                      <BuddyIcon decorative />
+                    </span>
+                    <span className={`truncate ${unread[key] > 0 ? "font-bold" : ""}`}>{group.name}</span>
+                    {unread[key] > 0 && <span className="shrink-0 text-[#0870B7]">({unread[key]})</span>}
+                  </button>
+                </Row>
+              );
+            }),
+            <div key="new" className="px-4 py-1">
+              <Action label="Criar um grupo" onClick={() => setCreating(true)}>+ Novo grupo</Action>
+            </div>,
+          ]}
+        </Group>
+
         <Group
           title="Online agora"
           count={others.length}
@@ -279,6 +305,8 @@ export const ContactList = ({ open, onClose }) => {
           </Group>
         )}
       </div>
+
+      {creating && <GroupDialog onClose={() => setCreating(false)} onCreated={onClose} />}
     </aside>
   );
 };

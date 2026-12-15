@@ -186,38 +186,10 @@ export const MessageInput = ({ conversation }) => {
         type="submit"
         disabled={sending}
         aria-label="Enviar mensagem"
-        className="
-          relative
-          overflow-hidden
-          flex-shrink-0
-          w-[44px] h-[44px]
-          sm:w-[50px] sm:h-[50px]
-          min-w-[44px]
-          sm:min-w-[50px]
-          flex items-center justify-center
-          rounded-[6px]
-          border border-[#0870B7]
-          bg-gradient-to-b
-          from-[#83D8FF]
-          via-[#26A5EA]
-          to-[#0873C1]
-          shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_2px_4px_rgba(0,0,0,0.2)]
-          hover:brightness-110
-          active:brightness-90
-          cursor-pointer
-          disabled:opacity-70
-        "
+        title="Enviar"
+        className="aero-button aero-send"
       >
-        {/* Reflexo */}
-        <div className="
-          absolute inset-x-0 top-0 h-1/2
-          bg-gradient-to-b
-          from-white/50
-          to-transparent
-          pointer-events-none
-        " />
-
-        <VscSend className="relative z-10 drop-shadow" color="#FFFFFF" size={22} />
+        <VscSend size={20} />
       </button>
     </form>
   );
