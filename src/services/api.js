@@ -24,6 +24,15 @@ export const messagesAPI = {
   getDirect: (userId) => api.get(`/api/dm/${userId}`),
 };
 
+export const groupsAPI = {
+  list: () => api.get("/api/groups"),
+  create: (name, memberIds) => api.post("/api/groups", { name, memberIds }),
+  addMembers: (groupId, memberIds) => api.post(`/api/groups/${groupId}/members`, { memberIds }),
+  removeMember: (groupId, userId) => api.delete(`/api/groups/${groupId}/members/${userId}`),
+  getMessages: (groupId) => api.get(`/api/groups/${groupId}/messages`),
+  markRead: (groupId) => api.patch(`/api/groups/${groupId}/read`),
+};
+
 export const friendsAPI = {
   list: () => api.get("/api/friends"),
   request: (userId) => api.post(`/api/friends/${userId}`),

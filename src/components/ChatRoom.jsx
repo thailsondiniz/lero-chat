@@ -6,12 +6,16 @@ import { ContactList } from "./ContactList";
 import { MessageList } from "./MessageList";
 import { MessageInput } from "./MessageInput";
 import { StatusSelect } from "./StatusSelect";
+import { GroupDialog } from "./GroupDialog";
+import { groupIdOf } from "../utils/conversation";
 
 export const ChatRoom = () => {
   const { session } = useAuth();
-  const { active, contacts, unread, onlineCount, connected, notice, profile, updateProfile } = useChat();
+  const { active, contacts, groups, unread, onlineCount, connected, notice, profile, updateProfile } = useChat();
   const [showContacts, setShowContacts] = useState(false);
+  const [showMembers, setShowMembers] = useState(false);
   const isGuest = session.user.guest;
+  const group = groups.find((item) => item.id === groupIdOf(active));
 
   const friend = contacts.friends.find((item) => item.id === active);
   const pending =
@@ -37,11 +41,21 @@ export const ChatRoom = () => {
       <div className="flex flex-col flex-1 min-w-0 min-h-0">
         <div className="flex items-center justify-between gap-2 px-3 py-1.5 text-xs text-[#245477] bg-[#EAF7FD] border-b border-[#A9D9ED]">
           <span className="truncate font-bold">
-            {active === PUBLIC_ROOM ? "Sala geral" : `Conversa com ${friend?.name}`}
+            {active === PUBLIC_ROOM ? "Sala geral" : group ? group.name : `Conversa com ${friend?.name}`}
             <span className="font-normal text-[#527D9B]">
-              {" "}· {connected ? `${onlineCount} online` : "conectando..."}
+              {" "}· {!connected ? "conectando..." : group ? `${group.members.length} membros` : `${onlineCount} online`}
             </span>
           </span>
+
+          {group && (
+            <button
+              type="button"
+              onClick={() => setShowMembers(true)}
+              className="ml-auto shrink-0 underline font-semibold text-[#0870B7] cursor-pointer"
+            >
+              Membros
+            </button>
+          )}
 
           {isGuest ? (
             <span className="flex items-center gap-1 min-w-0 text-[#527D9B]">
@@ -70,6 +84,8 @@ export const ChatRoom = () => {
         {/* a key limpa o texto e o "digitando" ao trocar de conversa */}
         <MessageInput key={active} conversation={active} />
       </div>
+
+      {showMembers && group && <GroupDialog groupId={group.id} onClose={() => setShowMembers(false)} />}
     </div>
   );
 };
