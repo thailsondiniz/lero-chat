@@ -1,5 +1,3 @@
-import React from "react";
-
 export const ConfirmDialog = ({ 
   isOpen, 
   onClose, 
@@ -77,8 +75,8 @@ export const ConfirmDialog = ({
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <circle cx="12" cy="12" r="11" stroke="#FFB900" stroke-width="1.5" fill="#FFF8E1"/>
-                <path d="M12 6V11M12 14V14.5" stroke="#FF8C00" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="11" stroke="#FFB900" strokeWidth="1.5" fill="#FFF8E1"/>
+                <path d="M12 6V11M12 14V14.5" stroke="#FF8C00" strokeWidth="2" strokeLinecap="round"/>
               </svg>
             </div>
             <p className="text-[13px] text-[#000000] leading-relaxed pt-0.5 min-w-0">
@@ -118,16 +116,16 @@ export const ConfirmDialog = ({
               onConfirm();
               onClose();
             }}
-            className="
+            className={`
               min-w-[75px] h-7
               flex items-center justify-center
               px-3
               border border-[#FFFFFF] border-t-[transparent] border-l-[transparent] border-r-[#404040] border-b-[#404040]
               text-[11px]
               font-bold
-              {buttonConfirmClass}
+              ${buttonConfirmClass}
               active:border-r-[#FFFFFF] active:border-b-[#FFFFFF] active:border-t-[#404040] active:border-l-[#404040]
-            "
+            `}
           >
             {confirmText}
           </button>
@@ -136,5 +134,3 @@ export const ConfirmDialog = ({
     </div>
   );
 };
-
-export default ConfirmDialog;

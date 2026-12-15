@@ -1,10 +1,6 @@
-import React from "react";
-import { useChat } from "../context/ChatContext";
 import MSN from "../assets/MSN_messenger_icon.png";
 
-export const WindowHeader = () => {
-  const { requestLogout } = useChat();
-
+export const WindowHeader = ({ minimized, maximized, onMinimize, onMaximize, onClose }) => {
   return (
     <div className="
       relative
@@ -47,7 +43,7 @@ export const WindowHeader = () => {
         text-[#082F49]
         drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)]
       ">
-        <img src={MSN} alt="msn" className="w-7 sm:w-7 md:w-7 h-auto object-contain" />
+        <img src={MSN} alt="" className="w-7 sm:w-7 md:w-7 h-auto object-contain" />
         Lero Chat Messenger
       </div>
 
@@ -56,7 +52,8 @@ export const WindowHeader = () => {
         {/* Minimizar */}
         <button
           type="button"
-          aria-label="Minimizar"
+          aria-label={minimized ? "Restaurar" : "Minimizar"}
+          onClick={onMinimize}
           className="
             w-[27px] h-[23px]
             flex items-center justify-center
@@ -80,7 +77,8 @@ export const WindowHeader = () => {
         {/* Maximizar */}
         <button
           type="button"
-          aria-label="Maximizar"
+          aria-label={maximized ? "Restaurar tamanho" : "Maximizar"}
+          onClick={onMaximize}
           className="
             w-[27px] h-[23px]
             flex items-center justify-center
@@ -97,14 +95,15 @@ export const WindowHeader = () => {
             active:brightness-90
           "
         >
-          □
+          {maximized ? "❐" : "□"}
         </button>
 
         {/* Fechar / Logout */}
         <button
           type="button"
           aria-label="Sair da conta"
-          onClick={requestLogout}
+          onClick={onClose}
+          disabled={!onClose}
           className="
             w-[28px] h-[23px]
             flex items-center justify-center
@@ -121,6 +120,8 @@ export const WindowHeader = () => {
             hover:brightness-110
             active:brightness-90
             cursor-pointer
+            disabled:opacity-50
+            disabled:cursor-default
           "
         >
           ×
@@ -129,5 +130,3 @@ export const WindowHeader = () => {
     </div>
   );
 };
-
-export default WindowHeader;

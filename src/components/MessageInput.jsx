@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { VscSend, VscSmiley } from "react-icons/vsc";
-import { useChat } from "../context/ChatContext";
+import { useChat } from "../context/chat";
 
 // Common emojis for quick access
 const EMOJIS = [
@@ -9,7 +9,7 @@ const EMOJIS = [
   "😎", "🤓", "😜", "😝", "😋", "😛", "🤗", "🤭",
   "🤔", "🤐", "🤨", "😐", "😑", "😶", "😏", "😒",
   "🙄", "😬", "🤥", "😌", "😔", "😪", "🤤", "😴",
-  "😷", "🤒", "🤕", "🤢", "🤮", "🤧", "😇", "🤠",
+  "😷", "🤒", "🤕", "🤢", "🤮", "🤧", "🤯", "🤠",
   "🥳", "😸", "😹", "😺", "😻", "😼", "😽", "🙀",
   "😿", "😾", "🙈", "🙉", "🙊", "💋", "💌", "💘",
   "💝", "💖", "💗", "💓", "💞", "💕", "💟", "❤️",
@@ -24,14 +24,16 @@ const EMOJIS = [
   "🍔", "🍟", "🌭", "🍿", "🌮", "🌯", "🥪", "🥗",
 ];
 
-export const MessageInput = () => {
-  const { name, sendMessage, emitTyping, emitStopTyping } = useChat();
+export const MessageInput = ({ conversation }) => {
+  const { sendMessage, sendTyping } = useChat();
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const emojiPickerRef = useRef(null);
   const emojiToggleRef = useRef(null);
-  const inputWrapperRef = useRef(null);
+  const inputRef = useRef(null);
   const typingTimeoutRef = useRef(null);
+  const lastTypingRef = useRef(0);
 
   // Close emoji picker when clicking outside
   useEffect(() => {
@@ -45,72 +47,50 @@ export const MessageInput = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSend = () => {
-    if (!message.trim()) return;
-    sendMessage(message);
-    setMessage("");
-    // Stop typing is handled in sendMessage via context
+  const stopTyping = useCallback(() => {
+    clearTimeout(typingTimeoutRef.current);
+    if (!lastTypingRef.current) return;
+    lastTypingRef.current = 0;
+    sendTyping("stopTyping", conversation);
+  }, [sendTyping, conversation]);
+
+  useEffect(() => stopTyping, [stopTyping]);
+
+  // Avisa que está digitando (no máximo a cada 1,5s) e para após 2s sem digitar
+  const notifyTyping = () => {
+    if (Date.now() - lastTypingRef.current > 1500) {
+      lastTypingRef.current = Date.now();
+      sendTyping("typing", conversation);
+    }
+    clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(stopTyping, 2000);
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
-      handleSend();
-    }
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const text = message.trim();
+    if (!text || sending) return;
+
+    setSending(true);
+    stopTyping();
+    // o texto só é apagado se o servidor confirmar
+    if (await sendMessage(text)) setMessage("");
+    setSending(false);
   };
 
   const handleChange = (e) => {
-    const value = e.target.value;
-    setMessage(value);
-    
-    // Emit typing event
-    emitTyping();
-    
-    // Clear existing timeout
-    if (typingTimeoutRef.current) {
-      clearTimeout(typingTimeoutRef.current);
-    }
-    
-    // Set new timeout to emit stopTyping after 2 seconds of inactivity
-    typingTimeoutRef.current = setTimeout(() => {
-      emitStopTyping();
-    }, 2000);
+    setMessage(e.target.value);
+    notifyTyping();
   };
 
   const insertEmoji = (emoji) => {
     setMessage((prev) => prev + emoji);
-    // Emit typing when inserting emoji
-    emitTyping();
-    
-    // Clear existing timeout
-    if (typingTimeoutRef.current) {
-      clearTimeout(typingTimeoutRef.current);
-    }
-    
-    // Set new timeout to emit stopTyping after 2 seconds of inactivity
-    typingTimeoutRef.current = setTimeout(() => {
-      emitStopTyping();
-    }, 2000);
-    
-    // Keep focus on input for continued typing
-    setTimeout(() => {
-      const input = inputWrapperRef.current?.querySelector("input");
-      input?.focus();
-    }, 0);
+    notifyTyping();
+    inputRef.current?.focus();
   };
 
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (typingTimeoutRef.current) {
-        clearTimeout(typingTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  if (!name) return null;
-
   return (
-    <div className="
+    <form onSubmit={handleSubmit} className="
       relative
       flex items-center
       gap-2
@@ -128,13 +108,15 @@ export const MessageInput = () => {
       shadow-[inset_0_1px_2px_rgba(255,255,255,0.9)]
     ">
       {/* Campo de mensagem com emoji picker */}
-      <div ref={inputWrapperRef} className="relative flex-1 min-w-0 w-full">
+      <div className="relative flex-1 min-w-0 w-full">
         <input
+          ref={inputRef}
           type="text"
+          maxLength={1000}
+          aria-label="Mensagem"
           placeholder="Digite uma mensagem..."
           value={message}
           onChange={handleChange}
-          onKeyDown={handleKeyDown}
           className="
             flex-1
             min-w-0
@@ -182,9 +164,9 @@ export const MessageInput = () => {
             aria-label="Selecionar emoji"
           >
             <div className="emoji-grid" style={{ maxWidth: "300px" }}>
-              {EMOJIS.map((emoji, index) => (
+              {EMOJIS.map((emoji) => (
                 <button
-                  key={index}
+                  key={emoji}
                   type="button"
                   className="emoji-btn"
                   onClick={() => insertEmoji(emoji)}
@@ -201,7 +183,8 @@ export const MessageInput = () => {
 
       {/* Botão enviar */}
       <button
-        onClick={handleSend}
+        type="submit"
+        disabled={sending}
         aria-label="Enviar mensagem"
         className="
           relative
@@ -222,6 +205,7 @@ export const MessageInput = () => {
           hover:brightness-110
           active:brightness-90
           cursor-pointer
+          disabled:opacity-70
         "
       >
         {/* Reflexo */}
@@ -235,8 +219,6 @@ export const MessageInput = () => {
 
         <VscSend className="relative z-10 drop-shadow" color="#FFFFFF" size={22} />
       </button>
-    </div>
+    </form>
   );
 };
-
-export default MessageInput;
