@@ -15,6 +15,15 @@ const NORMAL_SIZE = `
   xl:w-[800px] xl:h-[85vh]
 `;
 
+// a janela de login é um pouco menor que a do chat
+const LOGIN_SIZE = `
+  w-full h-full
+  sm:w-[80%] sm:h-[60vh]
+  md:w-[440px] md:h-[65vh]
+  lg:w-[580px] lg:h-[72vh]
+  xl:w-[660px] xl:h-[76vh]
+`;
+
 export const ChatWindow = () => {
   const { session, logout } = useAuth();
   const { shakeCount } = useChat();
@@ -37,7 +46,7 @@ export const ChatWindow = () => {
     ? "w-full max-w-[360px] self-end"
     : maximized
       ? "w-full h-full"
-      : NORMAL_SIZE;
+      : session ? NORMAL_SIZE : LOGIN_SIZE;
 
   return (
     <div
