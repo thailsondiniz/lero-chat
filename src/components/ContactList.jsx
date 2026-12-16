@@ -15,7 +15,7 @@ const Group = ({ title, count, open, onToggle, empty, children }) => (
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      className="flex w-full items-center gap-1 px-1 py-1 max-lg:py-2.5 text-left text-[12px] max-lg:text-base text-[#1F3F5A] bg-gradient-to-b from-[#F4F8FB] to-[#E6EEF4] border-b border-[#DCE7EF] cursor-pointer hover:brightness-95"
+      className="flex w-full items-center gap-1 px-1 py-1 max-lg:py-1.5 text-left text-[12px] max-lg:text-sm text-[#1F3F5A] bg-gradient-to-b from-[#F4F8FB] to-[#E6EEF4] border-b border-[#DCE7EF] cursor-pointer hover:brightness-95"
     >
       {open ? <VscChevronDown className="shrink-0" /> : <VscChevronRight className="shrink-0" />}
       <span className="font-bold truncate">{title}</span>
@@ -31,7 +31,7 @@ const Action = ({ onClick, children, label, className = "" }) => (
     onClick={onClick}
     aria-label={label}
     title={label}
-    className={`shrink-0 px-1 max-lg:min-w-10 max-lg:min-h-10 max-lg:px-3 rounded-[3px] border border-[#B6D6E6] bg-white text-[11px] max-lg:text-base text-[#0870B7] hover:bg-[#E5F7FF] cursor-pointer ${className}`}
+    className={`shrink-0 px-1 max-lg:min-w-8 max-lg:min-h-8 max-lg:px-2 rounded-[3px] border border-[#B6D6E6] bg-white text-[11px] max-lg:text-sm text-[#0870B7] hover:bg-[#E5F7FF] cursor-pointer ${className}`}
   >
     {children}
   </button>
@@ -40,7 +40,7 @@ const Action = ({ onClick, children, label, className = "" }) => (
 // Linha de contato: asterisco laranja quando há mensagem nova
 const Row = ({ unread, selected, children }) => (
   <div
-    className={`group flex items-center gap-1 max-lg:gap-2 pr-2 text-[12px] max-lg:text-base ${selected ? "bg-[#CDE8FA]" : "hover:bg-[#EAF6FE]"}`}
+    className={`group flex items-center gap-1 max-lg:gap-2 pr-2 text-[12px] max-lg:text-sm ${selected ? "bg-[#CDE8FA]" : "hover:bg-[#EAF6FE]"}`}
   >
     <span aria-hidden="true" className="w-3 shrink-0 text-center text-base font-bold leading-none text-[#F59E0B]">
       {unread > 0 && "*"}
@@ -125,7 +125,7 @@ export const ContactList = ({ open, onClose }) => {
     onClose();
   };
 
-  const nameButton = "flex flex-1 min-w-0 items-center gap-1.5 py-1 max-lg:py-3 text-left cursor-pointer";
+  const nameButton = "flex flex-1 min-w-0 items-center gap-1.5 py-1 max-lg:py-2 text-left cursor-pointer";
 
   return (
     <aside
@@ -151,14 +151,14 @@ export const ContactList = ({ open, onClose }) => {
           </div>
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1 text-[13px] max-lg:text-lg">
+          <div className="flex items-center gap-1 text-[13px] max-lg:text-base">
             <span className="font-bold truncate">{session.user.name}</span>
             <span className="shrink-0 text-[12px] max-lg:text-sm">
               <StatusSelect compact value={profile.status} onChange={(status) => updateProfile({ status })} />
             </span>
           </div>
           <Description value={profile.description} onSave={(description) => updateProfile({ description })} />        </div>
-        <button type="button" onClick={onClose} aria-label="Fechar contatos" className="lg:hidden self-start px-1 max-lg:size-10 text-sm max-lg:text-2xl cursor-pointer">
+        <button type="button" onClick={onClose} aria-label="Fechar contatos" className="lg:hidden self-start px-1 max-lg:size-8 text-sm max-lg:text-xl cursor-pointer">
           ×
         </button>
       </div>
@@ -172,7 +172,7 @@ export const ContactList = ({ open, onClose }) => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar um contato..."
             aria-label="Buscar um contato"
-            className="w-full pl-2 pr-6 py-1 max-lg:py-2.5 text-[12px] max-lg:text-base bg-white border border-[#9CC3DA] rounded-[3px] outline-none focus:border-[#48A9DE]"
+            className="w-full pl-2 pr-6 py-1 max-lg:py-1.5 text-[12px] max-lg:text-sm bg-white border border-[#9CC3DA] rounded-[3px] outline-none focus:border-[#48A9DE]"
           />
           {!search && <VscSearch className="absolute right-2 top-1/2 -translate-y-1/2 text-[#8AA5B8] pointer-events-none" />}
         </div>
@@ -184,7 +184,7 @@ export const ContactList = ({ open, onClose }) => {
           }}
           aria-label="Adicionar um contato"
           title="Adicionar um contato"
-          className="shrink-0 p-1 max-lg:p-2.5 text-[#2C7A22] rounded-[3px] hover:bg-[#E5F7FF] cursor-pointer"
+          className="shrink-0 p-1 max-lg:p-1.5 text-[#2C7A22] rounded-[3px] hover:bg-[#E5F7FF] cursor-pointer"
         >
           <VscPersonAdd size={18} />
         </button>

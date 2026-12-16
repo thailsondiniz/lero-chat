@@ -48,7 +48,7 @@ export const StatusSelect = ({ value, onChange, compact = false }) => {
                   setOpen(false);
                   if (status !== value) onChange(status);
                 }}
-                className={`flex w-full items-center gap-2 px-2 py-1 max-lg:py-2.5 text-left text-[13px] text-[#1F3F5A] cursor-pointer hover:bg-[#E5F7FF] ${
+                className={`flex w-full items-center gap-2 px-2 py-1 max-lg:py-2 text-left text-[13px] text-[#1F3F5A] cursor-pointer hover:bg-[#E5F7FF] ${
                   status === value ? "font-bold" : ""
                 }`}
               >
