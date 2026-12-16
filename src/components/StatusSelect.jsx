@@ -30,7 +30,7 @@ export const StatusSelect = ({ value, onChange, compact = false }) => {
         aria-expanded={open}
         aria-label={`Status: ${STATUS[value].label}`}
         className={`flex items-center gap-1 rounded-[3px] cursor-pointer text-[#245477] ${
-          compact ? "px-0.5 hover:bg-white/70" : "px-2 py-1 text-[13px] bg-white border border-[#9CC3DA]"
+          compact ? "px-0.5 max-lg:py-1.5 hover:bg-white/70" : "px-2 py-1 text-[13px] bg-white border border-[#9CC3DA]"
         }`}
       >
         {!compact && <BuddyIcon status={value} decorative />}
@@ -48,7 +48,7 @@ export const StatusSelect = ({ value, onChange, compact = false }) => {
                   setOpen(false);
                   if (status !== value) onChange(status);
                 }}
-                className={`flex w-full items-center gap-2 px-2 py-1 text-left text-[13px] text-[#1F3F5A] cursor-pointer hover:bg-[#E5F7FF] ${
+                className={`flex w-full items-center gap-2 px-2 py-1 max-lg:py-2.5 text-left text-[13px] text-[#1F3F5A] cursor-pointer hover:bg-[#E5F7FF] ${
                   status === value ? "font-bold" : ""
                 }`}
               >
