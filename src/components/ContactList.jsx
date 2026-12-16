@@ -78,6 +78,49 @@ const Description = ({ value, onSave }) => {
   );
 };
 
+// Nome de usuário: a edição começa pela foto; Enter ou sair do campo salva; Esc desfaz
+const UserName = ({ value, draft, setDraft, error, onSave }) => {
+  const [failed, setFailed] = useState(false);
+
+  const save = async () => {
+    if (draft === null) return;
+    const name = draft.trim();
+    // se falhar, o campo continua aberto com o que foi digitado
+    const saved = !name || name === value || (await onSave(name));
+    setFailed(!saved);
+    if (saved) setDraft(null);
+  };
+
+  if (draft === null) return <span className="font-bold truncate">{value}</span>;
+
+  return (
+    <span className="flex flex-col min-w-0 flex-1">
+      <input
+        type="text"
+        autoFocus
+        value={draft}
+        minLength={2}
+        maxLength={30}
+        aria-label="Nome de usuário"
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={save}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.currentTarget.blur();
+          if (e.key === "Escape") {
+            setFailed(false);
+            setDraft(null);
+          }
+        }}
+        className="w-full min-w-0 px-1 font-bold bg-white border border-[#48A9DE] rounded-[3px] outline-none"
+      />
+      {/* no celular o aviso do chat fica atrás deste menu */}
+      {failed && error && (
+        <span role="alert" className="text-[11px] max-lg:text-sm text-[#991B1B]">{error}</span>
+      )}
+    </span>
+  );
+};
+
 // Nome do contato seguido da mensagem pessoal, como no MSN
 const Name = ({ user, description, className = "" }) => (
   <span className="truncate" title={description || undefined}>
@@ -88,11 +131,12 @@ const Name = ({ user, description, className = "" }) => (
 
 export const ContactList = ({ open, onClose }) => {
   const { session } = useAuth();
-  const { contacts, groups, onlineUsers, active, selectConversation, unread, changeContact, profile, updateProfile } =
+  const { contacts, groups, onlineUsers, active, selectConversation, unread, changeContact, profile, updateProfile, notice } =
     useChat();
   const [search, setSearch] = useState("");
   const [closed, setClosed] = useState({});
   const [creating, setCreating] = useState(false);
+  const [nameDraft, setNameDraft] = useState(null); // null = nome fora de edição
 
   const onlineById = new Map(onlineUsers.map((user) => [user.id, user]));
   const onlineIds = new Set(onlineById.keys());
@@ -139,20 +183,30 @@ export const ContactList = ({ open, onClose }) => {
     >
       {/* Cartão de perfil */}
       <div className="flex items-center gap-2 p-2 bg-gradient-to-b from-[#9FD0E8] via-[#D3ECF7] to-[#F2FAFE] border-b border-[#A9D9ED]">
-        <div
-          className="shrink-0 p-[3px] rounded-md border shadow"
+        <button
+          type="button"
+          onClick={() => setNameDraft(profile.name)}
+          title="Editar nome"
+          aria-label="Editar nome"
+          className="shrink-0 p-[3px] rounded-md border shadow cursor-pointer hover:brightness-105"
           style={{
             borderColor: STATUS[profile.status].border,
             background: `linear-gradient(${STATUS[profile.status].light}, ${STATUS[profile.status].dark})`,
           }}
         >
-          <div className="w-11 h-11 rounded-[3px] flex items-center justify-center bg-gradient-to-b from-[#FFFFFF] to-[#CBE6F5] text-xl font-bold text-[#2F7FB5] uppercase">
-            {[...session.user.name][0]}
-          </div>
-        </div>
+          <span className="w-11 h-11 rounded-[3px] flex items-center justify-center bg-gradient-to-b from-[#FFFFFF] to-[#CBE6F5] text-xl font-bold text-[#2F7FB5] uppercase">
+            {[...profile.name][0]}
+          </span>
+        </button>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1 text-[13px] max-lg:text-base">
-            <span className="font-bold truncate">{session.user.name}</span>
+            <UserName
+              value={profile.name}
+              draft={nameDraft}
+              setDraft={setNameDraft}
+              error={notice}
+              onSave={(name) => updateProfile({ name })}
+            />
             <span className="shrink-0 text-[12px] max-lg:text-sm">
               <StatusSelect compact value={profile.status} onChange={(status) => updateProfile({ status })} />
             </span>

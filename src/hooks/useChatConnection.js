@@ -52,6 +52,7 @@ export function useChatConnection(session, logout) {
   const [shakeCount, setShakeCount] = useState(0);
   const [presence, setPresence] = useState({});
   const [profile, setProfile] = useState(() => ({
+    name: session?.user.name || "",
     status: session?.user.status || "available",
     description: session?.user.description || "",
   }));
@@ -185,7 +186,7 @@ export function useChatConnection(session, logout) {
     socket.on("onlineCount", setOnlineCount);
     socket.on("onlineUsers", setOnlineUsers);
     socket.on("presence", setPresence);
-    socket.on("profile", setProfile);
+    socket.on("profile", (next) => setProfile((prev) => ({ ...prev, ...next })));
     socket.on("friendsChanged", loadContacts);
     // conversa lida em outra aba
     socket.on("dmRead", ({ userId }) => setUnread((prev) => ({ ...prev, [userId]: 0 })));
@@ -225,7 +226,7 @@ export function useChatConnection(session, logout) {
     socket.emit(event, target(conversation));
   }, []);
 
-  // muda status e/ou descrição; o servidor responde com o evento "profile"
+  // muda nome, status e/ou descrição; o servidor responde com o evento "profile"
   const updateProfile = useCallback(
     async (changes) => {
       const socket = socketRef.current;
