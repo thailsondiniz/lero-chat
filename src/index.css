@@ -376,3 +376,13 @@ body {
   padding: 0;
   color: #1d5f8a;
 }
+
+/* O Safari do iPhone dá zoom ao focar um campo com fonte menor que 16px.
+   Fora de @layer para valer sobre as classes text-* do Tailwind. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
